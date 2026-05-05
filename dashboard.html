@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="enf.css">
+</head>
+
+<body>
+
+<script>
+
+if(localStorage.getItem("auth") !== "true"){
+  window.location.href = "log.html"; 
+}
+</script>
+
+<div class="wrapper">
+
+  <div class="card">
+
+    <div class="header">
+      <h2>Tableau de bord</h2>
+      <p>Gestion des enfants</p>
+    </div>
+
+    <!-- BOUTONS -->
+    <div style="display:flex; gap:10px; justify-content:center; margin-bottom:20px;">
+
+      <button class="btn-add" onclick="goToForm()">➕ Ajouter</button>
+
+      <button class="btn-edit" onclick="goToEdit()">✏️ Modifier</button>
+
+      <button class="btn-delete" onclick="goToDelete()">🗑️ Supprimer</button>
+
+    </div>
+
+    <button class="btn-back" onclick="goToList()" style="width:100%; margin-bottom:10px;">
+      📋 Voir la liste
+    </button>
+
+    <button class="btn-delete" onclick="logout()" style="width:100%;">
+      🚪 Déconnexion
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+function logout(){
+  localStorage.removeItem("auth");
+  window.location.href = "log.html"; 
+}
+
+function goToForm(){
+  window.location.href = "regi.html";
+}
+
+function goToList(){
+  window.location.href = "list.html";
+}
+
+function goToEdit(){
+  alert("Page modifier à créer");
+}
+
+function goToDelete(){
+  alert("Page supprimer à créer");
+}
+
+</script>
+
+</body>
+</html>

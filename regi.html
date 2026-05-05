@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Enregistrement - EEC</title>
+    <link rel="stylesheet" href="enf.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+    <div class="card">
+        <div class="header">
+            <h2>Nouvel Enfant</h2>
+            <p>Remplissez les informations ci-dessous</p>
+        </div>
+
+        <div class="form-grid">
+            <div class="input-group">
+                <label for="nom">Nom complet</label>
+                <input type="text" id="nom">
+            </div>
+
+            <div class="input-group">
+                <label for="dateNaissance">Date de naissance</label>
+                <input type="date" id="dateNaissance">
+            </div>
+
+            <div class="input-group">
+                <label for="parent">Nom du parent</label>
+                <input type="text" id="parent">
+            </div>
+
+            <div class="input-group">
+                <label for="numero">Numéro parent</label>
+                <input type="tel" id="numero">
+            </div>
+
+            <div class="input-group">
+                <label for="classe">Classe</label>
+                <input type="text" id="classe">
+            </div>
+
+            <div class="input-group">
+                <label for="allergie">Allergies</label>
+                <input type="text" id="allergie">
+            </div>
+
+            <div class="input-group">
+                <label for="maladie">Maladie</label>
+                <input type="text" id="maladie">
+            </div>
+
+            <div class="input-group">
+                <label for="sport">Aptitude sportive</label>
+                <select id="sport">
+                    <option value="">Choisir</option>
+                    <option value="Oui">Oui</option>
+                    <option value="Non">Non</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="sexe">Sexe</label>
+                <select id="sexe">
+                    <option value="">--</option>
+                    <option value="Masculin">Masculin</option>
+                    <option value="Féminin">Féminin</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="participation">Participation</label>
+                <select id="participation">
+                    <option value="0">00</option>
+                    <option value="1">1</option><option value="2">2</option>
+                    <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                    <option value="6">6</option><option value="7">7</option><option value="8">8</option>
+                    <option value="9">9</option><option value="10">10</option>
+                </select>
+            </div>
+
+            <div class="input-group full">
+                <label for="paroisse">Paroisse</label>
+                <select id="paroisse">
+                    <option value="MESSA MOKOLO">MESSA MOKOLO</option>
+                    <option value="OYOMA ABANG">OYOMA ABANG</option>
+                    <option value="EKOREZOCK">EKOREZOCK</option>
+                    <option value="ETETACK">ETETACK</option>
+                    <option value="MBANKOLO">MBANKOLO</option>
+                </select>
+            </div>
+
+            <div class="input-group full">
+                <label for="Atelier">Atelier</label>
+                <select id="Atelier">
+                    <option value="">--</option>
+                    <option value="chants">Chants</option>
+                    <option value="Piano">Piano</option>
+                    <option value="Guitare">Guitare</option>
+                    <option value="Batterie">Batterie</option>
+                    <option value="Cuisine">Cuisine</option>
+                    <option value="Informatique">Informatique</option>
+                    <option value="Dessin">Dessin</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn-back" onclick="goBack()">⬅ Retour</button>
+            <button class="btn-save" onclick="save()">Enregistrer</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Fonction pour sauvegarder les données dans le LocalStorage
+function save() {
+    // Utilisation de document.getElementById pour une sélection précise
+    const getVal = (id) => document.getElementById(id).value;
+
+    let enfant = {
+        nom: getVal("nom"),
+        dateNaissance: getVal("dateNaissance"),
+        parent: getVal("parent"),
+        numero: getVal("numero"),
+        classe: getVal("classe"),
+        allergie: getVal("allergie"),
+        maladie: getVal("maladie"),
+        sport: getVal("sport"),
+        sexe: getVal("sexe"),
+        participation: getVal("participation"),
+        Atelier: getVal("Atelier"),
+        paroisse: getVal("paroisse")
+    };
+
+    // Validation minimale des champs
+    if (!enfant.nom || !enfant.parent || !enfant.numero) {
+        alert("Veuillez remplir les champs obligatoires (Nom, Parent, Numéro).");
+        return;
+    }
+
+    // Récupération et mise à jour du tableau d'enfants
+    let data = JSON.parse(localStorage.getItem("enfants")) || [];
+    data.push(enfant);
+    localStorage.setItem("enfants", JSON.stringify(data));
+
+    alert("✅ Enregistrement réussi pour " + enfant.nom);
+    window.location.href = "list.html";
+}
+
+function goBack() {
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>
