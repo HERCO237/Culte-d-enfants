@@ -1,75 +1,228 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<title>Dashboard</title>
-<link rel="stylesheet" href="enf.css">
+    <meta charset="UTF-8">
+    <title>Dash Board</title>
+    <link rel="stylesheet" href="enf.css">
 </head>
-
-<body>
+<body class="wrapper">
 
 <script>
-
 if(localStorage.getItem("auth") !== "true"){
-  window.location.href = "log.html"; 
+    window.location.href = "log.html"; 
 }
 </script>
 
-<div class="wrapper">
+<div class="left-sidebar">
+    <div class="card">
+        <div class="header">
+            <h3>Dash Board</h3>
+            <p>Gestion des Enfants</p>
+        </div>
 
-  <div class="card">
+        <div class="dashboard-menu">
+            <button class="btn-add" onclick="openModal()">
+                ➕ Inscrire un enfant
+            </button>
+            <button type="button" class="btn-secondary" onclick="window.location.href='encadreurs.html'" title="Voir les encadreurs">
+                👨‍🏫 Encadreurs
+            </button>
+            <button type="button" class="btn-reset" onclick="resetTable()" title="Réinitialiser la recherche">
+                🔄 Reset
+            </button>
+        </div>
 
-    <div class="header">
-      <h2>Tableau de bord</h2>
-      <p>Gestion des enfants</p>
+        <div class="logout-section">
+            <button class="btn-delete" onclick="logout()">
+                🚪 Déconnexion
+            </button>
+        </div>
     </div>
+</div>
 
-    <!-- BOUTONS -->
-    <div style="display:flex; gap:10px; justify-content:center; margin-bottom:20px;">
+<div class="right-content">
+    <div class="table-container">
+        <div class="header" style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>Registre des Enfants</h2>
+            <span class="badge" id="count">0 inscrits</span>
+        </div>
 
-      <button class="btn-add" onclick="goToForm()">➕ Ajouter</button>
+        <div class="search">
+            <input type="text" id="search" placeholder="🔍 Rechercher par nom..." onkeyup="afficher()">
+        </div>
 
-      <button class="btn-edit" onclick="goToEdit()">✏️ Modifier</button>
-
-      <button class="btn-delete" onclick="goToDelete()">🗑️ Supprimer</button>
-
+        <table id="table">
+            </table>
     </div>
+</div>
 
-    <button class="btn-back" onclick="goToList()" style="width:100%; margin-bottom:10px;">
-      📋 Voir la liste
-    </button>
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div class="header">
+            <h3>Fiche d'Inscription</h3>
+        </div>
+        
+        <div class="form-grid">
+            <div class="input-group full">
+                <label>Nom Complet</label>
+                <input type="text" id="nom" placeholder="Ex: Blanche carine">
+            </div>
+            <div class="input-group">
+                <label>Date de Naissance</label>
+                <input type="date" id="dateNaiss">
+            </div>
+            <div class="input-group">
+                <label>Classe</label>
+                <input type="text" id="classe" placeholder="Ex: CE2">
+            </div>
+            <div class="input-group">
+                <label>Téléphone Parent</label>
+                <input type="tel" id="telephone" placeholder="6xx xx xx xx">
+            </div>
+            <div class="input-group">
+                <label>Atelier Choisi</label>
+                <select id="Atelier">
+                    <option value="Cuisine">Cuisine</option>
+                    <option value="Dessin">Dessin</option>
+                    <option value="Musique">Musique</option>
+                    <option value="Sport">Sport</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Paroisse</label>
+                <select id="paroisse">
+                    <option value="MESSA MOKOLO">MESSA MOKOLO</option>
+                    <option value="EKOREZOK">EKOREZOK</option>
+                    <option value="ETETAK">ETETAK</option>
+                    <option value="OYOMABANG">OYOMABANG</option>
+                    <option value="MBANKOLO">MBANKOLO</option>
+                </select>
+            </div>
+        </div>
 
-    <button class="btn-delete" onclick="logout()" style="width:100%;">
-      🚪 Déconnexion
-    </button>
-
-  </div>
-
+        <div class="actions" style="margin-top: 20px; display: flex; gap: 10px;">
+            <button class="btn-add" onclick="save()">💾 Enregistrer</button>
+            <button class="btn-back" onclick="closeModal()">Annuler</button>
+        </div>
+    </div>
 </div>
 
 <script>
+let data = JSON.parse(localStorage.getItem("enfants")) || [];
+let editIndex = null;
 
-function logout(){
-  localStorage.removeItem("auth");
-  window.location.href = "log.html"; 
+function afficher() {
+    let search = document.getElementById("search").value.toLowerCase();
+    let table = document.getElementById("table");
+    
+    table.innerHTML = `
+        <tr>
+            <th>Nom Complet</th>
+            <th>Date Naissance</th>
+            <th>Classe</th>
+            <th>Téléphone</th>
+            <th>Atelier</th>
+            <th>Paroisse</th>
+            <th>Actions</th>
+        </tr>`;
+
+    let filtered = data.filter(e => e.nom.toLowerCase().includes(search));
+    document.getElementById("count").innerText = filtered.length + " inscrits";
+
+    filtered.forEach((e, index) => {
+        table.innerHTML += `
+        <tr>
+            <td><strong>${e.nom}</strong></td>
+            <td>${e.dateNaiss || "-"}</td>
+            <td>${e.classe || "-"}</td>
+            <td>${e.telephone || "-"}</td>
+            <td>${e.Atelier || "-"}</td>
+            <td>${e.paroisse || "-"}</td>
+            <td>
+                <button class="btn-edit" onclick="edit(${index})">✏️</button>
+                <button class="btn-delete" onclick="supprimer(${index})">🗑️</button>
+            </td>
+        </tr>`;
+    });
 }
 
-function goToForm(){
-  window.location.href = "regi.html";
+function openModal() {
+    document.getElementById("modal").style.display = "flex";
 }
 
-function goToList(){
-  window.location.href = "list.html";
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+    editIndex = null;
+    document.querySelectorAll("#modal input").forEach(i => i.value = "");
+    document.getElementById("Atelier").value = "Cuisine";
+    document.getElementById("paroisse").value = "MESSA MOKOLO";
 }
 
-function goToEdit(){
-  alert("Page modifier à créer");
+function save() {
+    let vNom = document.getElementById("nom").value;
+    let vDate = document.getElementById("dateNaiss").value;
+    let vClasse = document.getElementById("classe").value;
+    let vTel = document.getElementById("telephone").value;
+    let vAtelier = document.getElementById("Atelier").value;
+    let vParoisse = document.getElementById("paroisse").value;
+
+    if (!vNom) {
+        alert("Le nom est obligatoire !");
+        return;
+    }
+
+    let enfant = {
+        nom: vNom,
+        dateNaiss: vDate,
+        classe: vClasse,
+        telephone: vTel,
+        Atelier: vAtelier,
+        paroisse: vParoisse
+    };
+
+    if (editIndex !== null) {
+        data[editIndex] = enfant;
+    } else {
+        data.push(enfant);
+    }
+
+    localStorage.setItem("enfants", JSON.stringify(data));
+    closeModal();
+    afficher();
 }
 
-function goToDelete(){
-  alert("Page supprimer à créer");
+function supprimer(i) {
+    if (confirm("Voulez-vous supprimer cet enfant ?")) {
+        data.splice(i, 1);
+        localStorage.setItem("enfants", JSON.stringify(data));
+        afficher();
+    }
 }
 
+function edit(i) {
+    let e = data[i];
+    editIndex = i;
+    document.getElementById("nom").value = e.nom;
+    document.getElementById("dateNaiss").value = e.dateNaiss || "";
+    document.getElementById("classe").value = e.classe || "";
+    document.getElementById("telephone").value = e.telephone || "";
+    document.getElementById("Atelier").value = e.Atelier;
+    document.getElementById("paroisse").value = e.paroisse || "";
+    openModal();
+}
+
+function logout() {
+    localStorage.removeItem("auth");
+    window.location.href = "log.html";
+}
+
+function resetTable() {
+    document.getElementById("search").value = "";
+    data = JSON.parse(localStorage.getItem("enfants")) || [];
+    afficher();
+}
+
+afficher();
 </script>
 
 </body>

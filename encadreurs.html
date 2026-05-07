@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dash Board - Encadreurs</title>
+    <link rel="stylesheet" href="enf.css">
+</head>
+<body class="wrapper">
+
+<script>
+if(localStorage.getItem("auth") !== "true"){
+    window.location.href = "log.html";
+}
+</script>
+
+<div class="left-sidebar">
+    <div class="card">
+        <div class="header">
+            <h3>Dash Board</h3>
+            <p>Gestion des encadreurs</p>
+        </div>
+
+        <div class="dashboard-menu">
+            <button class="btn-add" onclick="openModal()">
+                ➕ Ajouter un encadreur
+            </button>
+            <button class="btn-back" onclick="window.location.href='dashboard.html'">
+                ← Retour dashboard
+            </button>
+        </div>
+
+        <div class="logout-section">
+            <button class="btn-delete" onclick="logout()">
+                🚪 Déconnexion
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="right-content">
+    <div class="table-container">
+        <div class="header" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;">
+            <h2>Liste des Encadreurs</h2>
+            <span class="badge" id="count">0 encadreurs</span>
+        </div>
+
+        <div class="search" style="margin-top: 20px;">
+            <input type="text" id="search" placeholder="🔍 Rechercher par nom, poste ou paroisse..." onkeyup="afficherEncadreurs()">
+        </div>
+
+        <table id="table"></table>
+    </div>
+</div>
+
+<div class="modal" id="modalEncadreur">
+    <div class="modal-content">
+        <div class="header">
+            <h3>Ajouter un encadreur</h3>
+        </div>
+        <div class="form-grid">
+            <div class="input-group full">
+                <label>Nom complet</label>
+                <input type="text" id="encadreurNom" placeholder="Ex: Herco Flore">
+            </div>
+            <div class="input-group">
+                <label>Numéro de téléphone</label>
+                <input type="tel" id="encadreurTelephone" placeholder="6xx xx xx xx">
+            </div>
+            <div class="input-group">
+                <label>Poste</label>
+                <input type="text" id="encadreurPoste" placeholder="Ex: Coordinateur">
+            </div>
+            <div class="input-group">
+                <label>Paroisse</label>
+                <select id="encadreurParoisse">
+                    <option value="MESSA MOKOLO">MESSA MOKOLO</option>
+                    <option value="EKOREZOK">EKOREZOK</option>
+                    <option value="ETETAK">ETETAK</option>
+                    <option value="OYOMABANG">OYOMABANG</option>
+                    <option value="MBANKOLO">MBANKOLO</option>
+                </select>
+            </div>
+        </div>
+        <div class="actions" style="margin-top: 20px; display: flex; gap: 10px;">
+            <button class="btn-add" onclick="saveEncadreur()">💾 Enregistrer</button>
+            <button class="btn-back" onclick="closeModal()">Annuler</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let encadreurs = JSON.parse(localStorage.getItem("encadreurs")) || [];
+
+function afficherEncadreurs() {
+    let search = document.getElementById("search").value.toLowerCase();
+    let table = document.getElementById("table");
+
+    table.innerHTML = `
+        <tr>
+            <th>Nom</th>
+            <th>Téléphone</th>
+            <th>Poste</th>
+            <th>Paroisse</th>
+            <th>Actions</th>
+        </tr>`;
+
+    let filtered = encadreurs.filter(e =>
+        e.nom.toLowerCase().includes(search) ||
+        e.telephone.toLowerCase().includes(search) ||
+        e.poste.toLowerCase().includes(search) ||
+        e.paroisse.toLowerCase().includes(search)
+    );
+
+    document.getElementById("count").innerText = filtered.length + " encadreurs";
+
+    filtered.forEach((e, index) => {
+        let originalIndex = encadreurs.indexOf(e);
+        table.innerHTML += `
+        <tr>
+            <td><strong>${e.nom}</strong></td>
+            <td>${e.telephone || "-"}</td>
+            <td>${e.poste || "-"}</td>
+            <td>${e.paroisse || "-"}</td>
+            <td>
+                <button class="btn-delete" onclick="supprimerEncadreur(${originalIndex})">🗑️</button>
+            </td>
+        </tr>`;
+    });
+}
+
+function openModal() {
+    document.getElementById("modalEncadreur").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modalEncadreur").style.display = "none";
+    document.getElementById("encadreurNom").value = "";
+    document.getElementById("encadreurTelephone").value = "";
+    document.getElementById("encadreurPoste").value = "";
+    document.getElementById("encadreurParoisse").value = "MESSA MOKOLO";
+}
+
+function saveEncadreur() {
+    let nom = document.getElementById("encadreurNom").value.trim();
+    let telephone = document.getElementById("encadreurTelephone").value.trim();
+    let poste = document.getElementById("encadreurPoste").value.trim();
+    let paroisse = document.getElementById("encadreurParoisse").value.trim();
+
+    if (!nom || !telephone || !poste || !paroisse) {
+        alert("Merci de remplir tous les champs pour l'encadreur.");
+        return;
+    }
+
+    encadreurs.push({ nom, telephone, poste, paroisse });
+    localStorage.setItem("encadreurs", JSON.stringify(encadreurs));
+    closeModal();
+    afficherEncadreurs();
+}
+
+function supprimerEncadreur(i) {
+    if (confirm("Voulez-vous supprimer cet encadreur ?")) {
+        encadreurs.splice(i, 1);
+        localStorage.setItem("encadreurs", JSON.stringify(encadreurs));
+        afficherEncadreurs();
+    }
+}
+
+function logout() {
+    localStorage.removeItem("auth");
+    window.location.href = "log.html";
+}
+
+afficherEncadreurs();
+</script>
+
+</body>
+</html>
