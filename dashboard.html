@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Dash Board</title>
+    <title>Dash Board - Gestion des Enfants</title>
     <link rel="stylesheet" href="enf.css">
 </head>
 <body class="wrapper">
@@ -52,20 +52,26 @@ if(localStorage.getItem("auth") !== "true"){
         </div>
 
         <table id="table">
-            </table>
+            <!-- Rempli par JS -->
+        </table>
     </div>
 </div>
 
+<!-- MODAL D'INSCRIPTION -->
 <div class="modal" id="modal">
     <div class="modal-content">
         <div class="header">
             <h3>Fiche d'Inscription</h3>
         </div>
         
+        <div style="background-color: #fff3cd; border-left: 4px solid #ff6b6b; padding: 12px; margin-bottom: 15px; border-radius: 4px;">
+            <strong style="color: #d63031;">⚠️ Important:</strong> Tous les champs restants sont obligatoires.
+        </div>
+        
         <div class="form-grid">
             <div class="input-group full">
                 <label>Nom Complet</label>
-                <input type="text" id="nom" placeholder="Ex: Blanche carine">
+                <input type="text" id="nom" placeholder="Ex: Blanche Carine">
             </div>
             <div class="input-group">
                 <label>Date de Naissance</label>
@@ -80,12 +86,36 @@ if(localStorage.getItem("auth") !== "true"){
                 <input type="tel" id="telephone" placeholder="6xx xx xx xx">
             </div>
             <div class="input-group">
+                <label>Annexe</label>
+                <input type="text" id="annexe" placeholder="Ex: Leboudi">
+            </div>
+            <div class="input-group">
+                <label>Nom des Parents</label>
+                <input type="text" id="nomParents" placeholder="Ex: Mr et Mme Tcheks">
+            </div>
+            <div class="input-group">
                 <label>Atelier Choisi</label>
                 <select id="Atelier">
                     <option value="Cuisine">Cuisine</option>
                     <option value="Dessin">Dessin</option>
                     <option value="Musique">Musique</option>
                     <option value="Sport">Sport</option>
+                    <option value="Chant">Chant</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Nombre de camps assistés</label>
+                <select id="camps">
+                    <option value="1">1 camp</option>
+                    <option value="2">2 camps</option>
+                    <option value="3">3 camps</option>
+                    <option value="4">4 camps</option>
+                    <option value="5">5 camps</option>
+                    <option value="6">6 camps</option>
+                    <option value="7">7 camps</option>
+                    <option value="8">8 camps</option>
+                    <option value="9">9 camps</option>
+                    <option value="10">10 camps</option>
                 </select>
             </div>
             <div class="input-group">
@@ -115,14 +145,16 @@ function afficher() {
     let search = document.getElementById("search").value.toLowerCase();
     let table = document.getElementById("table");
     
+    // Ajout de la colonne Annexe ici
     table.innerHTML = `
         <tr>
             <th>Nom Complet</th>
             <th>Date Naissance</th>
             <th>Classe</th>
             <th>Téléphone</th>
+            <th>Annexe</th>
             <th>Atelier</th>
-            <th>Paroisse</th>
+            <th>Camps</th>
             <th>Actions</th>
         </tr>`;
 
@@ -136,8 +168,9 @@ function afficher() {
             <td>${e.dateNaiss || "-"}</td>
             <td>${e.classe || "-"}</td>
             <td>${e.telephone || "-"}</td>
+            <td>${e.annexe || "-"}</td>
             <td>${e.Atelier || "-"}</td>
-            <td>${e.paroisse || "-"}</td>
+            <td><span class="badge" style="background: #6c5ce7;">${e.camps || "1"}</span></td>
             <td>
                 <button class="btn-edit" onclick="edit(${index})">✏️</button>
                 <button class="btn-delete" onclick="supprimer(${index})">🗑️</button>
@@ -156,20 +189,26 @@ function closeModal() {
     document.querySelectorAll("#modal input").forEach(i => i.value = "");
     document.getElementById("Atelier").value = "Cuisine";
     document.getElementById("paroisse").value = "MESSA MOKOLO";
+    document.getElementById("camps").value = "1";
 }
 
 function save() {
-    let vNom = document.getElementById("nom").value;
+    let vNom = document.getElementById("nom").value.trim();
     let vDate = document.getElementById("dateNaiss").value;
-    let vClasse = document.getElementById("classe").value;
-    let vTel = document.getElementById("telephone").value;
+    let vClasse = document.getElementById("classe").value.trim();
+    let vTel = document.getElementById("telephone").value.trim();
     let vAtelier = document.getElementById("Atelier").value;
     let vParoisse = document.getElementById("paroisse").value;
+    let vAnnexe = document.getElementById("annexe").value.trim();
+    let vNomParents = document.getElementById("nomParents").value.trim();
+    let vCamps = document.getElementById("camps").value;
 
-    if (!vNom) {
-        alert("Le nom est obligatoire !");
-        return;
-    }
+    if (!vNom) { alert("❌ Le NOM COMPLET est obligatoire !"); return; }
+    if (!vDate) { alert("❌ La DATE DE NAISSANCE est obligatoire !"); return; }
+    if (!vClasse) { alert("❌ La CLASSE est obligatoire !"); return; }
+    if (!vTel) { alert("❌ Le TÉLÉPHONE est obligatoire !"); return; }
+    if (!vAnnexe) { alert("❌ L'ANNEXE est obligatoire !"); return; }
+    if (!vNomParents) { alert("❌ Le NOM DES PARENTS est obligatoire !"); return; }
 
     let enfant = {
         nom: vNom,
@@ -177,7 +216,10 @@ function save() {
         classe: vClasse,
         telephone: vTel,
         Atelier: vAtelier,
-        paroisse: vParoisse
+        paroisse: vParoisse,
+        annexe: vAnnexe,
+        nomParents: vNomParents,
+        camps: vCamps
     };
 
     if (editIndex !== null) {
@@ -191,12 +233,9 @@ function save() {
     afficher();
 }
 
+// MODIFICATION : Empêcher la suppression définitive
 function supprimer(i) {
-    if (confirm("Voulez-vous supprimer cet enfant ?")) {
-        data.splice(i, 1);
-        localStorage.setItem("enfants", JSON.stringify(data));
-        afficher();
-    }
+    alert("⛔ Action interdite : Les données des enfants ne peuvent pas être supprimées du registre par mesure de sécurité.");
 }
 
 function edit(i) {
@@ -208,6 +247,9 @@ function edit(i) {
     document.getElementById("telephone").value = e.telephone || "";
     document.getElementById("Atelier").value = e.Atelier;
     document.getElementById("paroisse").value = e.paroisse || "";
+    document.getElementById("annexe").value = e.annexe || "";
+    document.getElementById("nomParents").value = e.nomParents || "";
+    document.getElementById("camps").value = e.camps || "1";
     openModal();
 }
 
@@ -218,7 +260,6 @@ function logout() {
 
 function resetTable() {
     document.getElementById("search").value = "";
-    data = JSON.parse(localStorage.getItem("enfants")) || [];
     afficher();
 }
 
