@@ -1,180 +1,211 @@
-/* =========================
-   RESET GLOBAL
-========================= */
+/* =========================================
+   RESET
+========================================= */
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
 }
 
-body{
-    font-family:'Segoe UI', Arial, sans-serif;
-    background:#f5f7fa;
-    color:#2c3e50;
+:root{
+    --primary:#4DB748;
+    --primary-dark:#3d9439;
+    --secondary:#34495e;
+    --danger:#dc3545;
+    --light:#f5f7fa;
+    --white:#ffffff;
+    --border:#e6e6e6;
+    --text:#2c3e50;
+    --shadow:0 5px 20px rgba(0,0,0,0.08);
+    --radius:12px;
 }
 
-/* =========================
-   DASHBOARD LAYOUT
-========================= */
+body{
+    font-family:'Segoe UI', sans-serif;
+    background:var(--light);
+    color:var(--text);
+    line-height:1.5;
+}
+
+/* =========================================
+   LAYOUT
+========================================= */
 .wrapper{
     display:flex;
     min-height:100vh;
 }
 
-/* SIDEBAR */
+/* =========================================
+   SIDEBAR
+========================================= */
 .left-sidebar{
     width:280px;
-    background:#fff;
-    border-right:1px solid #e6e6e6;
-    flex-shrink:0;
+    background:var(--white);
+    border-right:1px solid var(--border);
+    box-shadow:var(--shadow);
 }
 
 .card{
-    padding:20px;
+    padding:25px;
     display:flex;
     flex-direction:column;
     gap:20px;
 }
 
+.header h2,
+.header h3{
+    margin-bottom:5px;
+}
+
+.header p{
+    color:#666;
+    font-size:14px;
+}
+
+/* MENU */
 .dashboard-menu{
     display:flex;
     flex-direction:column;
     gap:12px;
 }
 
-/* CONTENT */
+/* =========================================
+   MAIN CONTENT
+========================================= */
 .right-content{
     flex:1;
-    padding:20px;
+    padding:25px;
 }
 
-/* =========================
-   TABLE
-========================= */
 .table-container{
-    background:#fff;
-    border-radius:12px;
+    background:var(--white);
+    border-radius:var(--radius);
     padding:20px;
-    box-shadow:0 5px 20px rgba(0,0,0,0.05);
-}
-
-/* scroll wrapper important */
-.table-container{
+    box-shadow:var(--shadow);
     overflow-x:auto;
 }
 
-table{
-    width:100%;
-    min-width:650px;
-    border-collapse:collapse;
-    margin-top:15px;
-}
-
-th{
-    background:#4DB748;
-    color:#fff;
-    padding:12px;
-    text-align:center;
-    white-space:nowrap;
-}
-
-td{
-    padding:12px;
-    text-align:center;
-    border-bottom:1px solid #eee;
-    white-space:nowrap;
-}
-
-tr:hover{
-    background:#f8f9fa;
-}
-
-/* SEARCH */
+/* =========================================
+   SEARCH
+========================================= */
 .search{
-    margin-top:15px;
+    margin:20px 0;
 }
 
 .search input{
     width:100%;
-    padding:12px;
+    padding:12px 15px;
     border:1px solid #ccc;
-    border-radius:8px;
+    border-radius:10px;
     outline:none;
+    transition:0.3s;
 }
 
-/* =========================
+.search input:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(77,183,72,0.2);
+}
+
+/* =========================================
+   TABLE
+========================================= */
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:700px;
+}
+
+th{
+    background:var(--primary);
+    color:var(--white);
+    padding:14px;
+    text-align:center;
+    font-size:14px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+    font-size:14px;
+}
+
+tr:hover{
+    background:#f9f9f9;
+}
+
+/* =========================================
+   BADGE
+========================================= */
+.badge{
+    background:var(--primary);
+    color:var(--white);
+    padding:6px 12px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* =========================================
    BUTTONS
-========================= */
-button{
+========================================= */
+button,
+a.btn-delete{
     border:none;
-    padding:12px 14px;
-    border-radius:8px;
+    padding:12px 16px;
+    border-radius:10px;
     cursor:pointer;
-    font-weight:500;
-    transition:0.2s;
+    font-weight:600;
+    transition:0.3s;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
 }
 
-button:hover{
-    opacity:0.9;
+button:hover,
+a.btn-delete:hover{
+    transform:translateY(-2px);
+    opacity:0.95;
 }
 
 .btn-add{
-    background:#4DB748;
-    color:#fff;
+    background:var(--primary);
+    color:var(--white);
+}
+
+.btn-add:hover{
+    background:var(--primary-dark);
+}
+
+.btn-secondary{
+    background:var(--secondary);
+    color:var(--white);
 }
 
 .btn-back{
     background:#2c3e50;
-    color:#fff;
+    color:var(--white);
 }
 
 .btn-delete{
-    background:#dc3545;
-    color:#fff;
+    background:var(--danger);
+    color:var(--white);
 }
 
-.btn-secondary{
-    background:#34495e;
-    color:#fff;
+.btn-edit{
+    background:#6c5ce7;
+    color:white;
 }
 
-/* BADGE */
-.badge{
-    background:#4DB748;
-    color:#fff;
-    padding:6px 12px;
-    border-radius:20px;
-    font-size:13px;
-}
-
-/* =========================
-   MODAL
-========================= */
-.modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,0.6);
-    justify-content:center;
-    align-items:center;
-    padding:15px;
-}
-
-.modal-content{
-    background:#fff;
-    width:100%;
-    max-width:650px;
-    border-radius:12px;
-    padding:20px;
-    max-height:90vh;
-    overflow-y:auto;
-}
-
-/* FORM */
+/* =========================================
+   FORM
+========================================= */
 .form-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:15px;
+    margin-top:20px;
 }
 
 .full{
@@ -184,13 +215,28 @@ button:hover{
 .input-group{
     display:flex;
     flex-direction:column;
+    gap:6px;
 }
 
-input, select{
+label{
+    font-size:14px;
+    font-weight:600;
+}
+
+input,
+select{
     width:100%;
-    padding:10px;
+    padding:12px;
     border:1px solid #ccc;
-    border-radius:8px;
+    border-radius:10px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus,
+select:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(77,183,72,0.15);
 }
 
 /* ACTIONS */
@@ -200,52 +246,93 @@ input, select{
     margin-top:20px;
 }
 
-/* =========================
+/* =========================================
+   MODAL
+========================================= */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:999;
+}
+
+.modal-content{
+    background:var(--white);
+    width:100%;
+    max-width:700px;
+    border-radius:var(--radius);
+    padding:25px;
+    max-height:90vh;
+    overflow-y:auto;
+    animation:fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================================
    LOGIN PAGE
-========================= */
+========================================= */
 .login-page{
     height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    background:linear-gradient(135deg,#4DB748,#2c3e50);
+    background:linear-gradient(135deg,var(--primary),#2c3e50);
 }
 
 .login-container{
     width:100%;
-    max-width:380px;
-    background:#fff;
-    padding:30px;
-    border-radius:16px;
-    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    max-width:400px;
+    background:var(--white);
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
     display:flex;
     flex-direction:column;
-    gap:15px;
-    text-align:center;
+    gap:18px;
 }
 
 .logo{
-    width:80px;
-    margin:0 auto;
+    width:90px;
+    margin:auto;
 }
 
-.login-container input{
-    width:100%;
+/* =========================================
+   ALERTS
+========================================= */
+.alert-success{
+    background:#d4edda;
+    color:#155724;
     padding:12px;
-    border:1px solid #ddd;
-    border-radius:10px;
-    outline:none;
+    border-left:4px solid #28a745;
+    border-radius:6px;
 }
 
-.login-container input:focus{
-    border-color:#4DB748;
-    box-shadow:0 0 0 3px rgba(77,183,72,0.2);
+.alert-warning{
+    background:#fff3cd;
+    color:#856404;
+    padding:12px;
+    border-left:4px solid #ff6b6b;
+    border-radius:6px;
 }
 
-/* =========================
-   TABLET
-========================= */
-@media (max-width:992px){
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+@media(max-width:992px){
 
     .wrapper{
         flex-direction:column;
@@ -254,39 +341,28 @@ input, select{
     .left-sidebar{
         width:100%;
         border-right:none;
-        border-bottom:1px solid #e6e6e6;
-        position:sticky;
-        top:0;
-        z-index:100;
-    }
-
-    .card{
-        flex-direction:row;
-        flex-wrap:wrap;
-        align-items:center;
-        justify-content:space-between;
+        border-bottom:1px solid var(--border);
     }
 
     .dashboard-menu{
         flex-direction:row;
         flex-wrap:wrap;
-        width:100%;
     }
 
     .dashboard-menu button{
         flex:1;
-        min-width:150px;
+        min-width:180px;
     }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+@media(max-width:768px){
 
     .right-content{
         padding:15px;
     }
-}
-
-/* =========================
-   MOBILE
-========================= */
-@media (max-width:768px){
 
     .form-grid{
         grid-template-columns:1fr;
@@ -304,29 +380,27 @@ input, select{
         width:100%;
     }
 
-    .search input{
-        font-size:14px;
-    }
-
-    th,td{
-        font-size:13px;
-        padding:10px;
-    }
-
     table{
         min-width:600px;
     }
+
+    th,
+    td{
+        font-size:12px;
+        padding:10px;
+    }
 }
 
-/* =========================
+/* =========================================
    SMALL MOBILE
-========================= */
-@media (max-width:480px){
+========================================= */
+@media(max-width:480px){
 
     .card,
     .table-container,
-    .modal-content{
-        padding:12px;
+    .modal-content,
+    .login-container{
+        padding:15px;
     }
 
     button{
@@ -334,15 +408,6 @@ input, select{
     }
 
     .logo{
-        width:60px;
-    }
-
-    th,td{
-        font-size:12px;
-        padding:8px;
-    }
-
-    .login-container{
-        padding:20px;
+        width:70px;
     }
 }

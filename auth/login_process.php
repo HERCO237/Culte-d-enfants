@@ -23,20 +23,34 @@
                 exit();
 
             } else {
+$_SESSION["id"] = $user["id"];
+$_SESSION["nom"] = $user["nom"];
+$_SESSION["prenom"] = $user["prenom"];
 
-                 $_SESSION["id"] = $user["id"];
-                 $_SESSION["nom"] = $user["nom"];
-                 $_SESSION["prenom"] = $user["prenom"];
-                 
-                 $sqlUpdate = $pdo->prepare("UPDATE moniteurs 
-                    set date_connexion = CURRENT_TIMESTAMP  
-                    WHERE id = ?");
-                 $sqlUpdate->execute([$_SESSION["id"]]);
+/* Mise à jour connexion */
+$sqlUpdate = $pdo->prepare("
+    UPDATE moniteurs 
+    SET date_connexion = CURRENT_TIMESTAMP
+    WHERE id = ?
+");
 
-                $_SESSION["connexion"] = $user["date_connexion"];
+$sqlUpdate->execute([$_SESSION["id"]]);
 
-                header("Location: ../index.php");
-                exit();
+/* récupérer la nouvelle date */
+$getDate = $pdo->prepare("
+    SELECT date_connexion 
+    FROM moniteurs 
+    WHERE id = ?
+");
+
+$getDate->execute([$_SESSION["id"]]);
+
+$newDate = $getDate->fetch();
+
+$_SESSION["connexion"] = $newDate["date_connexion"];
+
+header("Location: ../index.php");
+exit();
             }
         }else{
             $_SESSION["message"] = "Ce compte n'existe pas";

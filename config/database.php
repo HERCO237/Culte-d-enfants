@@ -8,7 +8,8 @@
         echo "erreur lors de la connexion : " .$e->getMessage();
         $pdo = null;
     }
-    $nom = "Chakoualeu";
+
+ /*   $nom = "Chakoualeu";
 $prenom = "Arthur";
 $contact = "655555555";
 $email = "test@mail.com";
@@ -31,4 +32,5 @@ $query->execute([
     $contact,
     $email
 ]);
+*/
 ?>
