@@ -1,10 +1,10 @@
 <?php
-    $dsn ="mysql:host=localhost;port=3306;dbname=u636319906_mariages";  
-   // $dsn = "mysql:host=localhost;port=3307;dbname=inscription_ceap";
+   
+ $dsn = "mysql:host=localhost;port=3307;dbname=inscription_ceap";
     
     try{
-      //  $pdo = new PDO($dsn,"root","So_lo@.12");
-        $pdo = new PDO($dsn, 'u636319906_adminMariage', 'So_lo@.12');
+     $pdo = new PDO($dsn,"root","So_lo@.12");
+        
       // echo 'Merci pour la connexion';
     }catch(PDOException $e){
         echo "erreur lors de la connexion : " .$e->getMessage();
