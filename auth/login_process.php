@@ -26,6 +26,7 @@
 $_SESSION["id"] = $user["id"];
 $_SESSION["nom"] = $user["nom"];
 $_SESSION["prenom"] = $user["prenom"];
+$_SESSION["isAdmin"] = (int)$user["isAdmin"]; 
 
 /* Mise à jour connexion */
 $sqlUpdate = $pdo->prepare("

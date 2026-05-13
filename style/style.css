@@ -25,6 +25,7 @@ body{
     background:var(--light);
     color:var(--text);
     line-height:1.5;
+    overflow-x:hidden;
 }
 
 /* =========================================
@@ -33,6 +34,7 @@ body{
 .wrapper{
     display:flex;
     min-height:100vh;
+    width:100%;
 }
 
 /* =========================================
@@ -43,6 +45,7 @@ body{
     background:var(--white);
     border-right:1px solid var(--border);
     box-shadow:var(--shadow);
+    z-index:10;
 }
 
 .card{
@@ -75,14 +78,18 @@ body{
 .right-content{
     flex:1;
     padding:25px;
+    width:100%;
+    overflow:hidden;
 }
 
 .table-container{
+    width:100%;
     background:var(--white);
     border-radius:var(--radius);
     padding:20px;
     box-shadow:var(--shadow);
     overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
 }
 
 /* =========================================
@@ -99,6 +106,7 @@ body{
     border-radius:10px;
     outline:none;
     transition:0.3s;
+    background:var(--white);
 }
 
 .search input:focus{
@@ -112,7 +120,7 @@ body{
 table{
     width:100%;
     border-collapse:collapse;
-    min-width:700px;
+    background:var(--white);
 }
 
 th{
@@ -121,6 +129,7 @@ th{
     padding:14px;
     text-align:center;
     font-size:14px;
+    white-space:nowrap;
 }
 
 td{
@@ -144,6 +153,7 @@ tr:hover{
     border-radius:30px;
     font-size:13px;
     font-weight:600;
+    display:inline-block;
 }
 
 /* =========================================
@@ -161,6 +171,7 @@ a.btn-delete{
     display:inline-flex;
     align-items:center;
     justify-content:center;
+    gap:8px;
 }
 
 button:hover,
@@ -224,17 +235,20 @@ label{
 }
 
 input,
-select{
+select,
+textarea{
     width:100%;
     padding:12px;
     border:1px solid #ccc;
     border-radius:10px;
     outline:none;
     transition:0.3s;
+    background:var(--white);
 }
 
 input:focus,
-select:focus{
+select:focus,
+textarea:focus{
     border-color:var(--primary);
     box-shadow:0 0 0 3px rgba(77,183,72,0.15);
 }
@@ -244,6 +258,7 @@ select:focus{
     display:flex;
     gap:10px;
     margin-top:20px;
+    flex-wrap:wrap;
 }
 
 /* =========================================
@@ -286,11 +301,12 @@ select:focus{
    LOGIN PAGE
 ========================================= */
 .login-page{
-    height:100vh;
+    min-height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
     background:linear-gradient(135deg,var(--primary),#2c3e50);
+    padding:20px;
 }
 
 .login-container{
@@ -347,11 +363,16 @@ select:focus{
     .dashboard-menu{
         flex-direction:row;
         flex-wrap:wrap;
+        gap:10px;
     }
 
     .dashboard-menu button{
-        flex:1;
-        min-width:180px;
+        flex:1 1 45%;
+        min-width:140px;
+    }
+
+    .right-content{
+        padding:20px;
     }
 }
 
@@ -361,6 +382,13 @@ select:focus{
 @media(max-width:768px){
 
     .right-content{
+        padding:12px;
+    }
+
+    .card,
+    .table-container,
+    .modal-content,
+    .login-container{
         padding:15px;
     }
 
@@ -376,18 +404,75 @@ select:focus{
         flex-direction:column;
     }
 
-    .actions button{
+    .actions button,
+    button,
+    .btn-delete,
+    .btn-edit,
+    .btn-add,
+    .btn-secondary,
+    .btn-back{
         width:100%;
     }
 
-    table{
-        min-width:600px;
+    /* =====================================
+       RESPONSIVE TABLE MOBILE
+    ===================================== */
+
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr{
+        display:block;
+        width:100%;
     }
 
-    th,
+    thead{
+        display:none;
+    }
+
+    table{
+        border:0;
+    }
+
+    tr{
+        background:var(--white);
+        margin-bottom:15px;
+        border-radius:12px;
+        padding:12px;
+        box-shadow:0 3px 10px rgba(0,0,0,0.05);
+    }
+
     td{
-        font-size:12px;
-        padding:10px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        text-align:right;
+        padding:10px 5px;
+        border-bottom:1px solid #f1f1f1;
+        font-size:13px;
+        gap:10px;
+        word-break:break-word;
+    }
+
+    td:last-child{
+        border-bottom:none;
+    }
+
+    td::before{
+        content:attr(data-label);
+        font-weight:700;
+        color:var(--secondary);
+        text-align:left;
+        flex:1;
+    }
+
+    td span,
+    td button,
+    td a{
+        flex:1;
+        justify-content:flex-end;
     }
 }
 
@@ -400,14 +485,44 @@ select:focus{
     .table-container,
     .modal-content,
     .login-container{
-        padding:15px;
-    }
-
-    button{
-        width:100%;
+        padding:12px;
     }
 
     .logo{
         width:70px;
+    }
+
+    h1{
+        font-size:22px;
+    }
+
+    h2{
+        font-size:20px;
+    }
+
+    h3{
+        font-size:18px;
+    }
+
+    p,
+    td,
+    th,
+    label{
+        font-size:12px;
+    }
+
+    input,
+    select,
+    textarea,
+    button{
+        font-size:14px;
+    }
+
+    .dashboard-menu{
+        flex-direction:column;
+    }
+
+    .dashboard-menu button{
+        width:100%;
     }
 }
